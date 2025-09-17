@@ -1,0 +1,31 @@
+{% extends "recommender/base.html" %}
+{% block content %}
+  <h1>Diabetes Prediction</h1>
+  {% if error %}
+    <p style="color:red">{{ error }}</p>
+  {% endif %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <p>
+        {{ field.label_tag }} {{ field }}
+        {% if field.help_text %}
+          <br><small style="color: gray;">{{ field.help_text }}</small>
+        {% endif %}
+        {% for error in field.errors %}
+          <br><span style="color:red">{{ error }}</span>
+        {% endfor %}
+      </p>
+    {% endfor %}
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if result %}
+    <div class="result">
+      <h2>Result: {{ result }}</h2>
+      {% if score %}
+        <p>Score: {{ score }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}
